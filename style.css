@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --emerald-500: #10b981;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Animations */
+.wallpaper-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.wallpaper-card:hover {
+    transform: translateY(-4px);
+}
+
+.wallpaper-card img {
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.wallpaper-card:hover img {
+    transform: scale(1.1);
+}
+
+#hero-title.visible, #hero-desc.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Modal transition */
+#preview-modal.visible {
+    display: flex;
+    opacity: 1;
+}
+
+/* Custom transitions */
+.fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}

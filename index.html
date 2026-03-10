@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Wallpapers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#0a0a0a] text-white font-sans selection:bg-emerald-500/30">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-40 backdrop-blur-md border-b border-white/5 bg-black/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center">
+                        <i data-lucide="image" class="w-5 h-5 text-black"></i>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight">LUMINA</span>
+                </div>
+
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium text-white/60">
+                    <a href="#" class="hover:text-white transition-colors">Home</a>
+                    <a href="#" class="hover:text-white transition-colors">Trending</a>
+                    <a href="#" class="hover:text-white transition-colors">New</a>
+                    <a href="#" class="hover:text-white transition-colors">Collections</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button class="p-2 hover:bg-white/5 rounded-full transition-colors">
+                        <i data-lucide="filter" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Hero Section -->
+        <header class="mb-12 text-center md:text-left">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 tracking-tight opacity-0 translate-y-4 transition-all duration-700" id="hero-title">
+                Discover Your Next <span class="text-emerald-500">Masterpiece</span>
+            </h1>
+            <p class="text-white/40 text-lg max-w-2xl opacity-0 translate-y-4 transition-all duration-700 delay-100" id="hero-desc">
+                Browse thousands of high-quality wallpapers for your desktop and mobile devices. 
+                Curated by artists, delivered in crystal clear resolution.
+            </p>
+        </header>
+
+        <!-- Search & Filter Bar -->
+        <div class="flex flex-col md:flex-row gap-4 mb-12">
+            <div class="relative flex-1 group">
+                <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/20 group-focus-within:text-emerald-500 transition-colors"></i>
+                <input 
+                    type="text" 
+                    id="search-input"
+                    placeholder="Search wallpapers, categories, or tags..."
+                    class="w-full bg-white/5 border border-white/10 rounded-2xl py-4 pl-12 pr-4 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all placeholder:text-white/20"
+                >
+            </div>
+            
+            <div class="flex gap-2 overflow-x-auto pb-2 no-scrollbar md:pb-0" id="category-filters">
+                <!-- Categories will be injected here -->
+            </div>
+        </div>
+
+        <!-- Wallpaper Grid -->
+        <div id="loading-state" class="flex flex-col items-center justify-center py-32 gap-4">
+            <i data-lucide="loader-2" class="w-10 h-10 text-emerald-500 animate-spin"></i>
+            <p class="text-white/40 animate-pulse">Scanning assets directory...</p>
+        </div>
+
+        <div id="wallpaper-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 hidden">
+            <!-- Wallpapers will be injected here -->
+        </div>
+
+        <div id="empty-state" class="text-center py-32 hidden">
+            <div class="w-20 h-20 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i data-lucide="search" class="w-10 h-10 text-white/20"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-2">No wallpapers found</h3>
+            <p class="text-white/40">Try adjusting your search or category filter.</p>
+            <button id="clear-filters" class="mt-6 text-emerald-500 hover:underline font-medium">
+                Clear all filters
+            </button>
+        </div>
+    </main>
+
+    <!-- Preview Modal -->
+    <div id="preview-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8 bg-black/95 backdrop-blur-xl hidden opacity-0 transition-opacity duration-300">
+        <button id="close-modal" class="absolute top-6 right-6 p-4 bg-white/10 rounded-full hover:bg-white/20 transition-colors z-50">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+
+        <div class="relative w-full max-w-6xl h-full flex flex-col items-center justify-center gap-8">
+            <div class="relative w-full h-[70vh] rounded-3xl overflow-hidden shadow-2xl border border-white/10">
+                <img id="modal-img" src="" alt="" class="w-full h-full object-contain bg-black/40">
+            </div>
+
+            <div class="w-full flex flex-col md:flex-row items-center justify-between gap-6 px-4">
+                <div class="text-center md:text-left">
+                    <p id="modal-category" class="text-emerald-500 font-bold uppercase tracking-widest text-sm mb-1"></p>
+                    <h2 id="modal-title" class="text-3xl font-bold capitalize mb-2"></h2>
+                    <div class="flex items-center gap-4 text-white/40 text-sm">
+                        <span class="flex items-center gap-1.5">
+                            <i data-lucide="image" class="w-4 h-4"></i> 4K Ultra HD
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <i data-lucide="external-link" class="w-4 h-4"></i> Original Source
+                        </span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <a id="modal-download" href="" download class="flex items-center gap-3 px-8 py-4 bg-emerald-500 text-black font-bold rounded-2xl hover:bg-emerald-400 transition-all hover:scale-105 active:scale-95 shadow-lg shadow-emerald-500/20">
+                        <i data-lucide="download" class="w-5 h-5"></i>
+                        Download Wallpaper
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-12 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 bg-white/10 rounded flex items-center justify-center">
+                    <i data-lucide="image" class="w-4 h-4 text-white/60"></i>
+                </div>
+                <span class="text-lg font-bold tracking-tight text-white/60">LUMINA</span>
+            </div>
+            
+            <div class="flex gap-8 text-sm text-white/40">
+                <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                <a href="#" class="hover:text-white transition-colors">Copyright</a>
+            </div>
+
+            <p class="text-sm text-white/20">
+                © 2024 Lumina Wallpapers. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
